@@ -1,0 +1,51 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>👥 Gestion des Utilisateurs</h1>
+        <a href="{{ base_url }}/admin" class="btn btn-secondary">Retour Dashboard</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Pseudo</th>
+                            <th>Email</th>
+                            <th>Inscription</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>#{{ user.id }}</td>
+                            <td class="fw-bold">{{ user.nom_utilisateur }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.date_inscription|date("d/m/Y") }}</td>
+                            <td class="text-end">
+                                {% if user.id != 1 and user.id != session.user_id %}
+                                    <a href="{{ base_url }}/admin/users/delete/{{ user.id }}" 
+                                       class="btn btn-sm btn-outline-danger"
+                                       onclick="return confirm('Supprimer cet utilisateur ? (Ses articles et commentaires seront aussi supprimés)');">
+                                        🗑️ Supprimer
+                                    </a>
+                                {% else %}
+                                    <span class="badge bg-secondary">Protégé</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" class="text-center">Aucun utilisateur trouvé.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

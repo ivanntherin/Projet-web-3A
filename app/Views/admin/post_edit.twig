@@ -1,0 +1,65 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Modifier l'article #{{ post.id }}</h1>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form action="{{ base_url }}/admin/posts/update/{{ post.id }}" method="POST" enctype="multipart/form-data">
+        
+        <div class="mb-3">
+            <label for="titre" class="form-label">Titre</label>
+            <input type="text" class="form-control" id="titre" name="titre" required value="{{ post.titre }}">
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="statut" class="form-label">Statut</label>
+                <select class="form-select" id="statut" name="statut">
+                    <option value="Brouillon" {{ post.statut == 'Brouillon' ? 'selected' : '' }}>Brouillon</option>
+                    <option value="Publié" {{ post.statut == 'Publié' ? 'selected' : '' }}>Publié</option>
+                    <option value="Archivé" {{ post.statut == 'Archivé' ? 'selected' : '' }}>Archivé</option>
+                </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="tags" class="form-label">Tags associés</label>
+                <select class="form-select" id="tags" name="tags[]" multiple size="3">
+                    {% for tag in tags %}
+                        <option value="{{ tag.id }}" 
+                            {% if tag.id in current_tag_ids %}selected{% endif %}>
+                            {{ tag.nom }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <div class="form-text">Maintenez Ctrl pour ajuster la sélection.</div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="contenu" class="form-label">Contenu</label>
+            <textarea class="form-control" id="contenu" name="contenu" rows="10" required>{{ post.contenu }}</textarea>
+        </div>
+
+        <div class="mb-3 border p-3 rounded bg-light">
+            <label for="image" class="form-label fw-bold">Image à la une</label>
+            
+            {% if post.image_une %}
+                <div class="mb-2">
+                    <p class="mb-1 text-muted"><small>Image actuelle :</small></p>
+                    <img src="{{ base_url }}/{{ post.image_une }}" alt="Image actuelle" style="height: 120px; border-radius: 5px; border: 1px solid #ddd;">
+                </div>
+            {% endif %}
+
+            <input type="file" class="form-control" id="image" name="image_une" accept="image/*">
+            <div class="form-text">Laisser vide si vous voulez conserver l'image actuelle.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Mettre à jour</button>
+        <a href="{{ base_url }}/admin" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+{% endblock %}

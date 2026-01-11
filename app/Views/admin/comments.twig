@@ -1,0 +1,68 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Modération des Commentaires</h1>
+        <a href="{{ base_url }}/admin" class="btn btn-secondary">Retour au Dashboard</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Auteur</th>
+                            <th>Commentaire</th>
+                            <th>Article</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for comment in comments %}
+                        <tr class="{{ comment.statut == 'En attente' ? 'table-warning' : '' }}">
+                            <td class="fw-bold">{{ comment.nom_auteur }}</td>
+                            <td>
+                                <small class="{{ comment.statut == 'En attente' ? 'text-dark' : 'text-muted' }} d-block text-truncate" style="max-width: 300px;">
+                                    {{ comment.contenu }}
+                                </small>
+                            </td>
+                            <td>
+                                <span class="badge bg-info text-dark">{{ comment.article_titre }}</span>
+                            </td>
+                            <td>{{ comment.date_commentaire|date("d/m/Y H:i") }}</td>
+                            <td>
+                                {% if comment.statut == 'Approuvé' %}
+                                    <span class="badge bg-success">Approuvé</span>
+                                {% elseif comment.statut == 'En attente' %}
+                                    <span class="badge bg-warning text-dark">En attente</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Rejeté</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                {% if comment.statut != 'Approuvé' %}
+                                    <a href="{{ base_url }}/admin/comments/approve/{{ comment.id }}" class="btn btn-sm btn-success" title="Approuver">
+                                        ✅
+                                    </a>
+                                {% endif %}
+                                <a href="{{ base_url }}/admin/comments/delete/{{ comment.id }}" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer ce commentaire ?');" title="Supprimer">
+                                    🗑️
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4">Aucun commentaire à modérer.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

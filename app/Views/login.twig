@@ -1,0 +1,63 @@
+{% extends "base.twig" %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h2 class="h4 mb-0">Connexion</h2>
+                </div>
+
+                <div class="card-body p-4">
+                    {% if success %}
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            ✅ {{ success }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endif %}
+
+                    {% if error %}
+                        <div class="alert alert-danger d-flex align-items-center" role="alert">
+                            ⚠️ {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <form action="{{ base_url }}/login" method="POST">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Nom d'utilisateur ou Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">👤</span>
+                                <input type="text" class="form-control" id="username" name="username" required placeholder="Ex: VTT_Rider_69">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Mot de passe</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">🔒</span>
+                                <input type="password" class="form-control" id="password" name="password" required placeholder="********">
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Se connecter</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer text-center py-3 bg-light">
+                    <span class="text-muted">Pas encore de compte ?</span>
+                    <a href="{{ base_url }}/register" class="text-primary fw-bold text-decoration-none">
+                        Créer un compte
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

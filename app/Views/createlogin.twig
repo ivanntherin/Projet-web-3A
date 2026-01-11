@@ -1,0 +1,75 @@
+{% extends "base.twig" %}
+
+{% block title %}Créer un compte{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-success text-white text-center py-3">
+                    <h2 class="h4 mb-0">Créer un compte</h2>
+                </div>
+                
+                <div class="card-body p-4">
+                    {% if error %}
+                        <div class="alert alert-danger d-flex align-items-center" role="alert">
+                            ⚠️ {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <form action="{{ base_url }}/register" method="POST">
+                        
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Nom d'utilisateur</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">👤</span>
+                                <input type="text" class="form-control" id="username" name="username" required 
+                                       placeholder="Ex: VTT_Rider_69" 
+                                       value="{{ last_username }}">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Adresse Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">📧</span>
+                                <input type="email" class="form-control" id="email" name="email" required 
+                                       placeholder="Ex: moi@exemple.com" 
+                                       value="{{ last_email }}">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Mot de passe</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">🔒</span>
+                                <input type="password" class="form-control" id="password" name="password" required placeholder="********">
+                            </div>
+                            <div class="form-text text-muted small">
+                                Utilisez au moins 8 caractères.
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                S'inscrire
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="card-footer text-center py-3 bg-light">
+                    <span class="text-muted">Déjà un compte ?</span>
+                    <a href="{{ base_url }}/login" class="text-success fw-bold text-decoration-none">
+                        Se connecter
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

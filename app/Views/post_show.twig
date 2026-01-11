@@ -1,0 +1,69 @@
+{% extends "base.twig" %}
+
+{% block content %}
+    <article>
+        <h1 class="mb-3">{{ post.titre }}</h1>
+        
+        <p class="text-muted border-bottom pb-3 mb-3">
+            Publié le {{ post.date_creation|date("d/m/Y à H:i") }}
+        </p>
+
+        {% if post.image_une %}
+            <div class="mb-4 text-center">
+                <img src="{{ base_url }}/{{ post.image_une }}" class="img-fluid rounded shadow-sm" alt="Image de l'article" style="max-height: 400px; width: auto;">
+            </div>
+        {% endif %}
+     
+        <div class="lead">
+            {{ post.contenu|nl2br }}
+        </div>
+    </article>
+
+    <div class="mt-5 pt-4 border-top">
+        <h3 class="mb-4">Commentaires ({{ comments|length }})</h3>
+
+        <div class="row">
+            <div class="col-md-10">
+                {% for comment in comments %}
+                    <div class="card mb-3 bg-transparent border">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title h6 fw-bold mb-0">{{ comment.nom_auteur }}</h5>
+                                <small class="text-muted">{{ comment.date_commentaire|date("d/m/Y H:i") }}</small>
+                            </div>
+                            <p class="card-text">{{ comment.contenu|nl2br }}</p>
+                            
+                            {% if session.user_role == 'admin' %}
+                                <span class="badge bg-{{ comment.statut == 'Approuvé' ? 'success' : 'warning' }} rounded-pill" style="font-size: 0.7em;">
+                                    {{ comment.statut }}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info">
+                        Soyez le premier à commenter cet article !
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+        <div class="card bg-light mt-4">
+            <div class="card-body">
+                <h4 class="card-title h5 mb-3">Laisser un commentaire</h4>
+                <form action="{{ base_url }}/post/{{ post.id }}/comment" method="POST">
+                    <div class="mb-3">
+                        <label for="pseudo" class="form-label">Votre Pseudo</label>
+                        <input type="text" class="form-control" id="pseudo" name="pseudo" required placeholder="Jean Dupont">
+                    </div>
+                    <div class="mb-3">
+                        <label for="contenu" class="form-label">Votre Message</label>
+                        <textarea class="form-control" id="contenu" name="contenu" rows="3" required placeholder="Merci pour cet article !"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Envoyer le commentaire</button>
+                </form>
+            </div>
+        </div>
+    <hr class="my-4">
+    <a href="{{ base_url }}/" class="btn btn-secondary">&larr; Retour à l'accueil</a>
+{% endblock %}

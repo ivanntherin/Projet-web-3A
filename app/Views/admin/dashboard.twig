@@ -1,0 +1,159 @@
+{% extends "base.twig" %}
+
+{% block title %}Administration{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse" style="min-height: 100vh;">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active fw-bold" href="{{ base_url }}/admin">
+                            📊 Dashboard
+                        </a>
+                    </li>
+                    
+                    {% if 'article_creer' in session.permissions or 'article_editer_tous' in session.permissions %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ base_url }}/admin/posts">
+                            📝 Articles
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    {% if 'commentaire_gerer' in session.permissions %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ base_url }}/admin/comments">
+                            💬 Commentaires
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if 'utilisateur_gerer' in session.permissions %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ base_url }}/admin/users">
+                            👥 Utilisateurs
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if 'tag_gerer' in session.permissions %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ base_url }}/admin/tags">
+                            🏷️ Tags
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <li class="nav-item mt-4">
+                        <a class="nav-link text-danger" href="{{ base_url }}/logout">
+                            🚪 Déconnexion
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <h1 class="h2 border-bottom pb-2 mb-3">Tableau de Bord</h1>
+            <div class="row g-4 mb-4">
+                {% if 'article_creer' in session.permissions or 'article_editer_tous' in session.permissions %}
+                <div class="col-md-4">
+                    <div class="card text-white bg-primary h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Articles</h5>
+                            <p class="display-4 fw-bold">{{ stats.articles }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if 'utilisateur_gerer' in session.permissions %}
+                <div class="col-md-4">
+                    <div class="card text-white bg-success h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Utilisateurs</h5>
+                            <p class="display-4 fw-bold">{{ stats.users }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if 'commentaire_gerer' in session.permissions %}
+                <div class="col-md-4">
+                    <div class="card text-white bg-warning h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-dark">Commentaires</h5>
+                            <p class="display-4 fw-bold text-dark">{{ stats.comments }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            {% if 'article_creer' in session.permissions or 'article_editer_tous' in session.permissions %}
+            <h2 class="h4 mt-5 mb-3">Gestion des Articles</h2>
+            <div class="table-responsive mb-4">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Titre</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for post in posts %}
+                        <tr>
+                            <td>#{{ post.id }}</td>
+                            <td>
+                                <span class="fw-bold">{{ post.titre }}</span>
+                                <br>
+                                <small class="text-muted">Slug: {{ post.slug }}</small>
+                            </td>
+                            <td>{{ post.date_creation|date("d/m/Y H:i") }}</td>
+                            <td>
+                                <span class="badge bg-{{ post.statut == 'Publié' ? 'success' : 'secondary' }}">
+                                    {{ post.statut }}
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <a href="{{ base_url }}/admin/posts/edit/{{ post.id }}" class="btn btn-sm btn-outline-primary" title="Modifier">
+                                    ✏️
+                                </a>
+                                
+                                {% if 'article_supprimer' in session.permissions %}
+                                <a href="{{ base_url }}/admin/posts/delete/{{ post.id }}" 
+                                   class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?');"
+                                   title="Supprimer">
+                                    🗑️
+                                </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4">Aucun article trouvé.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+
+            <h2>Actions Rapides</h2>
+            <div class="btn-group">
+                {% if 'article_creer' in session.permissions %}
+                <a href="{{ base_url }}/admin/posts/create" class="btn btn-outline-primary">Nouveau Post</a>
+                {% endif %}
+                
+                <a href="{{ base_url }}/" class="btn btn-outline-secondary">Voir le site</a>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

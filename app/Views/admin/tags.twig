@@ -1,0 +1,51 @@
+{% extends "base.twig" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Gestion des Tags</h1>
+    
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h4>Nouveau tag</h4>
+                <form action="{{ base_url }}/admin/tags" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Nom du tag</label>
+                        <input type="text" name="nom_tag" class="form-control" placeholder="Ex: Enduro" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Ajouter</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nom</th>
+                                <th>Slug</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for tag in tags %}
+                            <tr>
+                                <td><span class="badge bg-primary">{{ tag.nom_tag }}</span></td>
+                                <td class="text-muted small">{{ tag.slug }}</td>
+                                <td class="text-end">
+                                    <a href="{{ base_url }}/admin/tags/delete/{{ tag.id }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer ce tag ?')">🗑️</a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="3">Aucun tag créé.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
